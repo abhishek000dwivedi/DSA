@@ -11,8 +11,8 @@ public:
                 ans= ans+s[i];
             }
             else {
-                char ch =  s[i-1]+s[i]-'0';
-                ans= ans+ch;
+                ans = ans+ (char)(s[i-1]+s[i]-'0');
+                // ans= ans+ch;
             }   
         }
 
