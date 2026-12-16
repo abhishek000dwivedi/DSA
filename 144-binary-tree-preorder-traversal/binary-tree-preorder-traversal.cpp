@@ -14,14 +14,25 @@ public:
         vector<int> preorder;
     vector<int> preorderTraversal(TreeNode* root) {
         
-        TreeNode* node= root;
+
+        stack<TreeNode*> st;
+        if(root==NULL) return preorder;
+        st.push(root);
+
+        while(!st.empty()){
+            TreeNode* node= st.top();
+            st.pop();
+            preorder.push_back(node->val);
+
+            if(node->right != NULL){
+               st.push(node->right);
+            }
+            if(node->left != NULL){
+               st.push(node->left);
+            }
+        }
 
 
-       if(node){
-        preorder.push_back(node->val);
-        preorderTraversal(node->left);
-        preorderTraversal(node->right);
-       }
        
     return preorder;
 
