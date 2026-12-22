@@ -11,16 +11,31 @@
  */
 class Solution {
 public:
-    int depth=0;
-    int maxDepth(TreeNode* root) {
-        
-        if(root==nullptr) return 0;
-        TreeNode* node= root;
-        // if(node==nullptr) return depth;
-
-
-        return max(1+maxDepth(node->left),1+maxDepth(node->right));
-        
     
+    int maxDepth(TreeNode* root) {
+
+    TreeNode* node= root;    
+    queue <TreeNode*> q;   
+    q.push(node);
+    int depth=0;
+    if(node==nullptr) return 0;
+
+    while(!q.empty()){
+        
+        int n = q.size();
+        vector<int> temp;
+ 
+
+        for(int i =0; i<n; i++){
+           node= q.front();
+            q.pop();
+          if(node->left)  q.push(node->left);
+          if(node->right)  q.push(node->right);
+
+        }
+        depth++;
+    }    
+    
+        return depth;
     }
 };
