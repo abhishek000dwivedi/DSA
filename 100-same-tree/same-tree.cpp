@@ -33,7 +33,7 @@ public:
 
             int n =Q.size();
 
-            for(int i =0; i<n; i++){
+            
                 p1= P.front();
                 p2= Q.front();
 
@@ -59,7 +59,7 @@ public:
                 Q.push(p2->left);
                  Q.push(p2->right);
                 }
-            }           
+                      
 
         }
         return true; 
