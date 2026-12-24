@@ -14,27 +14,21 @@ public:
     
     int height(TreeNode* root){
         if(root==nullptr) return 0;
+
+        int leftheight = height(root->left);
+        if(leftheight== -1) return -1;
+
+        int rightheight = height(root->right);
+        if(rightheight== -1) return -1;
+
+        if(abs(leftheight-rightheight)>1) return -1;
+        
+
         return 1+ max(height(root->left),height(root->right));
     }
 
     bool isBalanced(TreeNode* root) {
-        int L=0;
-        int R=0;
-        int depth=0;
-        TreeNode* node = root;
-       
-
-        if(node==nullptr) return true;
-
-        
-
-       if(node->left)  L= height(node->left);
-       if(node->right)  R= height(node->right);
-
-        depth= abs(L-R);
-        if(depth >1) return false; 
-        
-        return isBalanced(node->left) && isBalanced(node->right);
+       return height(root) != -1;
 
     }
 };
