@@ -11,28 +11,28 @@
  */
 class Solution {
 public:
+    int maxi=0; 
     
     int height(TreeNode* root){
         TreeNode* node=root;
         if(node==nullptr) return 0;
+        int L = height(node->left);
+        int R = height(node->right);
+
+        maxi= max(maxi,L+R);
         
-        return 1+max(height(node->left),height(node->right));
+        return 1+max(L,R);
     }
 
     int diameterOfBinaryTree(TreeNode* root) {
         
         TreeNode* node= root;
-        int depthL=0;
-        int depthR=0;
+        
+
         if(node==nullptr) return 0;
-
-        // int L = height(node->left);
-        // int R = height(node->right);
-
-        // depthL= 1+L;
-        // depthR= 1+R;
-
-        return max({(height(node->left)+height(node->right)),diameterOfBinaryTree(node->left),diameterOfBinaryTree(node->right)});
+        
+        height(node);
+        return maxi;
 
     }
 };
