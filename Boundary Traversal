@@ -1,1 +1,113 @@
+/* Structure of a Binary Tree node
+class Node {
+  public:
+    int data;
+    Node* left, *right;
+    Node(int val) {
+        data = val;
+        left = right = nullptr;
+    }
+}; */
 
+class Solution {
+  public:
+  
+    bool isLeaf(Node* node){
+        return (node->left==nullptr) && (node->right==nullptr);
+    }
+  
+    vector<int> Left(Node *root){
+     
+        vector<int > Lf;
+        Node* node = root;
+        
+        while(node != NULL){
+        
+        if(!isLeaf(node)){
+            Lf.push_back(node->data);
+        }    
+        
+        if(node->left) node= node->left;
+        else node= node->right;
+    }
+        return Lf;
+        
+    }
+    
+    vector<int> Right(Node *root){
+        
+        vector<int> Rt;
+        
+        Node* node= root;
+        
+        while( node != NULL){
+            if(!isLeaf(node)) {
+                Rt.push_back(node->data);
+            }
+            
+            if(node->right) node= node->right;
+            
+            else node= node->left;
+        }
+        
+        return Rt;
+
+        
+    }
+    
+    void Leaf(Node *root, vector<int> &lf){
+        
+        
+        if(root == nullptr) return ;
+        
+        if(isLeaf(root)){
+            lf.push_back(root->data);
+            return;
+            
+        }
+        
+        Leaf(root->left,lf);
+        Leaf(root->right,lf);
+        
+    }
+    
+    
+  
+    vector<int> boundaryTraversal(Node *root) {
+        // code here
+        
+        vector<int> ans;
+        
+        
+        
+        Node* node=root;
+        
+    
+        if(node==nullptr) return {};
+        
+        
+        if(isLeaf(node)) return {node->data};
+        
+        vector<int> lf;
+        
+        ans.push_back(root->data);    
+        
+        vector<int> L = Left(node->left);
+        
+        vector<int> R = Right(node->right);
+        
+         Leaf(node,lf);
+        
+        
+        ans.insert(ans.end(),L.begin(),L.end());
+        
+
+        ans.insert(ans.end(),lf.begin(),lf.end());
+        reverse(R.begin(),R.end());
+        ans.insert(ans.end(),R.begin(),R.end());        
+        
+        return ans;
+        
+        
+    }
+};
