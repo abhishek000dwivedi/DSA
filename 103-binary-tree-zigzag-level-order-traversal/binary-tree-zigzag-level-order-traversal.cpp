@@ -28,15 +28,18 @@ public:
 
 
         while(!q.empty()){
-          vector<int> temp;   
+   
         int n= q.size();
+        vector<int> temp(n);
 
         for(int i =0; i<n; i++){
             
             node=q.front();
             q.pop();
             
-            temp.push_back(node->val);
+            int index = flag ? i : n-1-i; 
+
+            temp[index]= node->val;
            
         
          
@@ -45,9 +48,6 @@ public:
             if(node->right) q.push(node->right);   
 
             
-        }
-        if (flag==false){
-            reverse(temp.begin(),temp.end());
         }
              flag= !flag;
             ans.push_back(temp);
